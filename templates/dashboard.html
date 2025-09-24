@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Welcome <b>{{ user.username }}</b> (Role: {{ user.role }})</p>
+<a href="/todos" class="btn btn-info">My To-Do List</a><br><br>
+<a href="/logout" class="btn btn-danger">Logout</a>
+{% endblock %}

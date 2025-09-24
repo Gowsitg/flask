@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ user.username }}'s To-Do List</h2>
+
+<form method="post" action="/todos/add" class="mb-3">
+    <input class="form-control" type="text" name="task" placeholder="New task" required>
+    <button class="btn btn-primary mt-2">Add Task</button>
+</form>
+
+<ul class="list-group">
+    {% for todo in todos %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>
+            {% if todo.done %}
+            <s>{{ todo.task }}</s>
+            {% else %}
+            {{ todo.task }}
+            {% endif %}
+        </span>
+        <div>
+            <a href="/todos/update/{{ todo.id }}" class="btn btn-sm btn-warning">Toggle</a>
+            <a href="/todos/delete/{{ todo.id }}" class="btn btn-sm btn-danger">Delete</a>
+        </div>
+    </li>
+    {% else %}
+    <li class="list-group-item">No tasks yet!</li>
+    {% endfor %}
+</ul>
+
+<a href="/dashboard" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}
